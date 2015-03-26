@@ -352,9 +352,12 @@ EMULATOR_FILES := \
 	$(PRODUCT_OUT)/userdata.img \
 	$(PRODUCT_OUT)/ramdisk.img
 
-ifeq ($(PLATFORM_SDK_VERSION),21)
+ifeq ($(filter 19 21 22, (PLATFORM_SDK_VERSION)),)
 EMULATOR_FILES += \
-	$(HOST_OUT)/bin/emulator-x86
+	$(HOST_OUT)/bin/emulator-x86 \
+	$(HOST_OUT)/usr/share/pc-bios/bios.bin \
+	$(HOST_OUT)/usr/share/pc-bios/vgabios-cirrus.bin \
+	prebuilts/qemu-kernel/x86/kernel-qemu
 else
 EMULATOR_FILES += \
 	$(HOST_OUT)/bin/qemu-android-x86
